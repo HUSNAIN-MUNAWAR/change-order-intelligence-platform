@@ -14,7 +14,7 @@ ocr = ["pytesseract>=0.3.13,<0.4", "Pillow>=11,<13"]
 llm = ["openai>=2,<3"]
 ui = ["streamlit>=1.66,<2"]
 api = ["fastapi>=0.115,<1", "python-multipart>=0.0.20,<1", "uvicorn[standard]>=0.34,<1", "httpx>=0.27,<1"]
-dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.11,<1", "reportlab>=4.3,<5", "httpx>=0.27,<1"]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.15.20,<0.16", "reportlab>=4.3,<5", "httpx>=0.27,<1"]
 
 [project.scripts]
 changeorder = "changeorder.cli:main"
