@@ -312,7 +312,7 @@ sledge-change-order-extractor/
 ## 8. Prerequisites
 
 - Python 3.11 or newer.
-- Node.js 20.9 or newer and npm; the current environment uses Node 22.
+- Node.js 20.9 or newer and npm; this revalidation host used Node 24.18/npm 11.16.
 - Tesseract 5 with English language data for OCR/image processing.
 - A modern browser for manual use. Playwright/Edge is used by the automated browser script when available.
 
@@ -461,6 +461,12 @@ Every non-null field must carry evidence in the Pydantic model. Evidence include
 
 The output contract is defined in [`src/changeorder/schemas.py`](src/changeorder/schemas.py) and exported at [`schema/extraction-result.schema.json`](schema/extraction-result.schema.json). A verified example is [`examples/outputs/03_digital.pdf.json`](examples/outputs/03_digital.pdf.json). The frontend download is the same validated response returned by the API, with timing naturally measured at the request boundary.
 
+For the clean synthetic fixture, the normalized total change amount is preserved as a JSON number:
+
+```json
+12500.0
+```
+
 ## 18. Dataset and evaluation
 
 The 12 synthetic documents and four related OCR representations are development fixtures. They are not real-world accuracy evidence. The external-source research is in [`benchmarks/sources.csv`](benchmarks/sources.csv). One City of Fresno public change order is currently evaluated locally as development data with manually reviewed labels; because it informed a generalized fix, it is not held out. The PDF is not redistributed. See [`benchmarks/README.md`](benchmarks/README.md) for limitations and reproduction.
@@ -472,6 +478,8 @@ Latest measured runs in this workspace:
 - External development document: 9/9 manually annotated fields matched; one native digitally generated document, partial status, not held-out and not a production accuracy estimate.
 
 ## 19. Testing
+
+Current Windows revalidation on 2026-11-23: `py -3.12 -m pytest -q` passed 159 tests with 1 OCR skip; Ruff, compileall, the 12-document synthetic evaluation (372/372 exact fields), local OCR evaluation (124/124 fields plus 2 negative cases), schema regeneration, provenance audit, and clean 155-file ZIP packaging all passed. Frontend static source checks pass, but `frontend/npm ci` stalled under Node 24/npm 11, so frontend typecheck, Vitest, production build and live browser verification were not re-run in this environment. The earlier browser report remains historical evidence and is labeled as such in the verification docs.
 
 ```powershell
 # Python engine + API

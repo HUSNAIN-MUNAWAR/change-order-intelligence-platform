@@ -679,7 +679,7 @@
     {
       "code": "OCR_USED",
       "severity": "info",
-      "message": "Local OCR used on page 2; review recognition errors",
+      "message": "Local OCR used on page 2; native and OCR text were merged",
       "field": null,
       "evidence": null
     }
@@ -704,5 +704,5 @@
   ],
   "consistency": "not_checked",
   "llm_used": false,
-  "processing_ms": 839.807
+  "processing_ms": 1137.75
 }

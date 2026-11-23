@@ -27,8 +27,17 @@ docs/ARCHITECTURE.md
 docs/BASELINE_AUDIT.md
 docs/COMPLIANCE.md
 docs/DECISIONS.md
+docs/EXTRACTION_UPGRADE_REPORT.md
 docs/FINAL_VERIFICATION.md
+docs/images/architecture-components.png
+docs/images/architecture-data-flow.png
+docs/images/architecture-failure.png
+docs/images/architecture-models.png
+docs/images/architecture-sequence.png
+docs/images/architecture-states.png
+docs/images/architecture-system.png
 docs/images/nextjs-demo.png
+docs/images/ocr-flow.png
 docs/images/streamlit-demo.png
 examples/documents/01_clean.txt
 examples/documents/02_messy.txt

@@ -1,8 +1,8 @@
 # Final Verification
 
-Verification date: 2026-11-06 (Asia/Karachi)
+Verification date: 2026-11-23 (Asia/Karachi)
 
-The original table below is retained as the prior full-stack verification record. The 2026-11-07 extraction-core upgrade is separately verified in [`EXTRACTION_UPGRADE_REPORT.md`](EXTRACTION_UPGRADE_REPORT.md): 163 tests pass, including nine new failing-first regressions, synthetic evaluation remains 372/372, local OCR remains 124/124 with 2/2 negative cases, and the one Fresno development document remains 9/9 annotated fields. No UI files were changed.
+Current revalidation: 159 tests pass with 1 OCR skip under Python 3.12; Ruff and compileall pass; synthetic evaluation is 372/372 exact fields; local OCR is 124/124 with 2/2 negative cases; the Pydantic schema was regenerated; provenance/schema/package audit passes over 155 clean archive members. Frontend static source checks pass. `frontend/npm ci` stalled under Node 24/npm 11 and left no `tsc`, Vitest or Next executables, so frontend typecheck, tests, production build and live browser verification were not re-run. The table below retains the previous full-stack/browser record as historical evidence and should not be read as a current frontend run.
 
 ## Verification table
 

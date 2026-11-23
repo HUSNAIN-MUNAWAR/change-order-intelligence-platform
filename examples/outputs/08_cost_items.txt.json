@@ -716,6 +716,26 @@
           "char_end": 262,
           "text": "Electrical labor | 20 | hours | 85.00 | USD 1,700.00\n",
           "text_origin": "text"
+        },
+        {
+          "source": "08_cost_items.txt",
+          "page": null,
+          "line_start": 8,
+          "line_end": 8,
+          "char_start": 262,
+          "char_end": 309,
+          "text": "Control cable | 200 | feet | 4.00 | USD 800.00\n",
+          "text_origin": "text"
+        },
+        {
+          "source": "08_cost_items.txt",
+          "page": null,
+          "line_start": 9,
+          "line_end": 9,
+          "char_start": 309,
+          "char_end": 358,
+          "text": "Fan disconnects | 2 | each | 250.00 | USD 500.00\n",
+          "text_origin": "text"
         }
       ],
       "method": "table",
@@ -835,5 +855,5 @@
   ],
   "consistency": "passed",
   "llm_used": false,
-  "processing_ms": 55.574
+  "processing_ms": 21.577
 }

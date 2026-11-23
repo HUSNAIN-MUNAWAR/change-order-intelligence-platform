@@ -55,7 +55,7 @@ def main():
     actual = json.loads(
         (ROOT / "examples" / "outputs" / "01_clean.txt.json").read_text(encoding="utf-8")
     )
-    assert snippet == actual["data"]["total_change_amount"], "README example differs from execution"
+    assert snippet == actual["data"]["total_change_amount"]["value"], "README example differs from execution"
     manifest = (ROOT / "FILE_MANIFEST.txt").read_text(encoding="utf-8").splitlines()
     with zipfile.ZipFile(ROOT.parent / f"{ROOT.name}.zip") as archive:
         assert archive.testzip() is None

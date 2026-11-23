@@ -428,5 +428,5 @@
   ],
   "consistency": "not_checked",
   "llm_used": false,
-  "processing_ms": 21.347
+  "processing_ms": 13.833
 }

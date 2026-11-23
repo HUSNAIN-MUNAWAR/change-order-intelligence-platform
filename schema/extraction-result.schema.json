@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "Alternative_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____": {
+    "Alternative_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____": {
       "additionalProperties": false,
       "properties": {
         "value": {
@@ -9,6 +9,7 @@
               "type": "number"
             },
             {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,16}|(?=[\\d.]{1,19}0*$)\\d{0,16}\\.\\d{0,2}0*$)",
               "type": "string"
             }
           ],
@@ -39,10 +40,10 @@
         "evidence",
         "method"
       ],
-      "title": "Alternative[Annotated[Decimal, FieldInfo(annotation=NoneType, required=True, metadata=[AllowInfNan(allow_inf_nan=False), _PydanticGeneralMetadata(max_digits=18, decimal_places=2)])]]",
+      "title": "Alternative[Annotated[Decimal, FieldInfo(annotation=NoneType, required=True, metadata=[_PydanticGeneralMetadata(allow_inf_nan=False, max_digits=18, decimal_places=2)])]]",
       "type": "object"
     },
-    "Alternative_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_4_____": {
+    "Alternative_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_4_____": {
       "additionalProperties": false,
       "properties": {
         "value": {
@@ -51,6 +52,7 @@
               "type": "number"
             },
             {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,14}|(?=[\\d.]{1,19}0*$)\\d{0,14}\\.\\d{0,4}0*$)",
               "type": "string"
             }
           ],
@@ -81,7 +83,7 @@
         "evidence",
         "method"
       ],
-      "title": "Alternative[Annotated[Decimal, FieldInfo(annotation=NoneType, required=True, metadata=[AllowInfNan(allow_inf_nan=False), _PydanticGeneralMetadata(max_digits=18, decimal_places=4)])]]",
+      "title": "Alternative[Annotated[Decimal, FieldInfo(annotation=NoneType, required=True, metadata=[_PydanticGeneralMetadata(allow_inf_nan=False, max_digits=18, decimal_places=4)])]]",
       "type": "object"
     },
     "Alternative_Annotated_str__Strict_strict_True___": {
@@ -405,19 +407,19 @@
           "$ref": "#/$defs/ExtractedField_list_Annotated_str__Strict_strict_True____"
         },
         "total_change_amount": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         },
         "requested_amount": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         },
         "proposed_amount": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         },
         "approved_amount": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         },
         "final_amount": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         },
         "amount_basis": {
           "$ref": "#/$defs/ExtractedField_Literal__stated_total____requested____proposed____approved____final___"
@@ -426,19 +428,19 @@
           "$ref": "#/$defs/ExtractedField_Annotated_str__Strict_strict_True___"
         },
         "previous_contract_amount": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         },
         "revised_contract_amount": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         },
         "credits_deductions": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         },
         "line_items": {
           "$ref": "#/$defs/ExtractedField_list_CostItem__"
         },
         "schedule_impact": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_4_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_4_____"
         },
         "schedule_unit": {
           "$ref": "#/$defs/ExtractedField_Literal__days____calendar_days____working_days____weeks____hours___"
@@ -466,16 +468,16 @@
           "$ref": "#/$defs/ExtractedField_Annotated_str__Strict_strict_True___"
         },
         "quantity": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_4_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_4_____"
         },
         "unit": {
           "$ref": "#/$defs/ExtractedField_Annotated_str__Strict_strict_True___"
         },
         "unit_price": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         },
         "amount": {
-          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+          "$ref": "#/$defs/ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
         }
       },
       "required": [
@@ -551,7 +553,7 @@
       "title": "Evidence",
       "type": "object"
     },
-    "ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____": {
+    "ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____": {
       "additionalProperties": false,
       "properties": {
         "value": {
@@ -560,6 +562,7 @@
               "type": "number"
             },
             {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,16}|(?=[\\d.]{1,19}0*$)\\d{0,16}\\.\\d{0,2}0*$)",
               "type": "string"
             },
             {
@@ -624,16 +627,16 @@
         },
         "alternatives": {
           "items": {
-            "$ref": "#/$defs/Alternative_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_2_____"
+            "$ref": "#/$defs/Alternative_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_2_____"
           },
           "title": "Alternatives",
           "type": "array"
         }
       },
-      "title": "ExtractedField[Annotated[Decimal, FieldInfo(annotation=NoneType, required=True, metadata=[AllowInfNan(allow_inf_nan=False), _PydanticGeneralMetadata(max_digits=18, decimal_places=2)])]]",
+      "title": "ExtractedField[Annotated[Decimal, FieldInfo(annotation=NoneType, required=True, metadata=[_PydanticGeneralMetadata(allow_inf_nan=False, max_digits=18, decimal_places=2)])]]",
       "type": "object"
     },
-    "ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_4_____": {
+    "ExtractedField_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_4_____": {
       "additionalProperties": false,
       "properties": {
         "value": {
@@ -642,6 +645,7 @@
               "type": "number"
             },
             {
+              "pattern": "^(?!^[-+.]*$)[+-]?0*(?:\\d{0,14}|(?=[\\d.]{1,19}0*$)\\d{0,14}\\.\\d{0,4}0*$)",
               "type": "string"
             },
             {
@@ -706,13 +710,13 @@
         },
         "alternatives": {
           "items": {
-            "$ref": "#/$defs/Alternative_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata__AllowInfNan_allow_inf_nan_False____PydanticGeneralMetadata_max_digits_18__decimal_places_4_____"
+            "$ref": "#/$defs/Alternative_Annotated_Decimal__FieldInfo_annotation_NoneType__required_True__metadata___PydanticGeneralMetadata_allow_inf_nan_False__max_digits_18__decimal_places_4_____"
           },
           "title": "Alternatives",
           "type": "array"
         }
       },
-      "title": "ExtractedField[Annotated[Decimal, FieldInfo(annotation=NoneType, required=True, metadata=[AllowInfNan(allow_inf_nan=False), _PydanticGeneralMetadata(max_digits=18, decimal_places=4)])]]",
+      "title": "ExtractedField[Annotated[Decimal, FieldInfo(annotation=NoneType, required=True, metadata=[_PydanticGeneralMetadata(allow_inf_nan=False, max_digits=18, decimal_places=4)])]]",
       "type": "object"
     },
     "ExtractedField_Annotated_str__Strict_strict_True___": {
