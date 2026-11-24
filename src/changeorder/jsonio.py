@@ -33,6 +33,8 @@ def write_json(path: Path, model: BaseModel | dict) -> None:
         ) as stream:
             temporary = Path(stream.name)
             stream.write(dumps(model))
+            stream.flush()
+            os.fsync(stream.fileno())
         os.replace(temporary, path)
     finally:
         if temporary is not None:
