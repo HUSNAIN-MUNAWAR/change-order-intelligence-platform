@@ -88,15 +88,18 @@ def show_field(name: str, field: ExtractedField, prefix: str = ""):
             st.caption(
                 f"{confidence_band(field.confidence, field.value is None)} · {field.confidence:.0%}"
             )
-            st.badge(
-                field.validation.upper(),
-                color={
-                    "valid": "green",
-                    "warning": "orange",
-                    "conflict": "red",
-                    "invalid": "red",
-                    "missing": "gray",
-                }[field.validation],
+            badge_color = {
+                "valid": "#15803d",
+                "warning": "#c2410c",
+                "conflict": "#b91c1c",
+                "invalid": "#b91c1c",
+                "missing": "#64748b",
+            }[field.validation]
+            st.markdown(
+                f'<span style="display:inline-block;border-radius:999px;padding:2px 8px;'
+                f'background:{badge_color};color:white;font-size:.72rem;font-weight:700;">'
+                f"{field.validation.upper()}</span>",
+                unsafe_allow_html=True,
             )
         if field.evidence or field.validation == "invalid":
             with st.expander(f"Evidence · {prefix}{label}"):
@@ -129,13 +132,13 @@ def show_preview(document: DocumentInput, result: ExtractionResult):
                 png, _ = preview_pdf(document, page - 1)
                 st.session_state.preview_png = png
                 st.session_state.preview_key = cache_key
-            st.image(st.session_state.preview_png, width="stretch")
+            st.image(st.session_state.preview_png, use_container_width=True)
             st.caption(
                 "Original page preview. Evidence quotes refer to text spans; no bounding-box highlights are inferred."
             )
         elif suffix in {".png", ".jpg", ".jpeg"}:
             if result.source.pages:
-                st.image(document.payload, width="stretch")
+                st.image(document.payload, use_container_width=True)
             else:
                 st.info("Image preview unavailable. See the input errors.")
         else:

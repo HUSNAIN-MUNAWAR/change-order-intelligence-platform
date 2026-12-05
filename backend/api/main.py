@@ -5,11 +5,12 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import secrets
 from contextlib import asynccontextmanager
 from time import perf_counter
 from uuid import uuid4
 
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
@@ -104,6 +105,27 @@ def option_model(ocr: str, llm: bool, date_order: str) -> ExtractionOptions:
         raise ApiInputError("INVALID_OPTIONS", "Invalid extraction options", 422) from exc
 
 
+def require_api_key(
+    authorization: str | None = Header(default=None),
+    x_api_key: str | None = Header(default=None, alias="X-API-Key"),
+) -> None:
+    """Require an API key for document processing when configured/production."""
+    configured = settings.api_key.strip()
+    if not configured:
+        if settings.environment in {"production", "prod"}:
+            raise HTTPException(status_code=503, detail="API authentication is not configured")
+        return
+    candidate = (x_api_key or "").strip()
+    if not candidate and authorization and authorization.lower().startswith("bearer "):
+        candidate = authorization.split(" ", 1)[1].strip()
+    if not candidate or not secrets.compare_digest(candidate, configured):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid or missing API key",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+
 async def read_upload(upload: UploadFile) -> bytes:
     payload = await upload.read(settings.max_file_bytes + 1)
     if len(payload) > settings.max_file_bytes:
@@ -139,6 +161,7 @@ async def get_capabilities() -> CapabilitiesResponse:
 
 @app.post(
     "/api/v1/extract",
+    dependencies=[Depends(require_api_key)],
     response_model=ExtractionResult,
     responses={
         400: {"model": ErrorResponse},
@@ -180,6 +203,7 @@ async def extract_document(
 
 @app.post(
     "/api/v1/batch",
+    dependencies=[Depends(require_api_key)],
     response_model=BatchResponse,
     responses={
         400: {"model": ErrorResponse},

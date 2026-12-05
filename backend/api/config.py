@@ -19,6 +19,8 @@ def _positive_int(name: str, default: int) -> int:
 
 @dataclass(frozen=True)
 class Settings:
+    environment: str = os.environ.get("CHANGEORDER_ENV", "development").lower()
+    api_key: str = os.environ.get("CHANGEORDER_API_KEY", "")
     max_file_bytes: int = _positive_int("CHANGEORDER_MAX_FILE_BYTES", 20 * 1024 * 1024)
     max_batch_files: int = _positive_int("CHANGEORDER_MAX_BATCH_FILES", 8)
     max_batch_bytes: int = _positive_int("CHANGEORDER_MAX_BATCH_BYTES", 40 * 1024 * 1024)
@@ -35,5 +37,14 @@ class Settings:
         if origin.strip()
     )
 
+    def validate_runtime_security(self) -> None:
+        if self.environment not in {"production", "prod"}:
+            return
+        if not self.api_key.strip() or len(self.api_key.strip()) < 32:
+            raise RuntimeError("CHANGEORDER_API_KEY must be a unique value of at least 32 characters in production")
+        if not self.cors_origins or "*" in self.cors_origins:
+            raise RuntimeError("CHANGEORDER_CORS_ORIGINS must list explicit origins in production")
+
 
 settings = Settings()
+settings.validate_runtime_security()
