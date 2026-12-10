@@ -2,7 +2,7 @@
 
 Verification date: 2026-12-10 (Asia/Karachi)
 
-Current revalidation: 165 tests pass with 1 OCR skip under Python 3.12; Ruff and compileall pass; synthetic evaluation is 372/372 exact fields; local OCR is 124/124 with 2/2 negative cases. The current workspace does not contain the external Fresno source document, so that development-document evaluation was not run in this revalidation. Frontend static source checks pass and the production dependency audit reports zero vulnerabilities, but `frontend/npm ci` stalled under Node 24/npm 11 and left no `tsc`, Vitest or Next executables, so frontend typecheck, tests, production build and live browser verification remain unqualified.
+Current revalidation: 165 tests pass with 1 OCR skip under Python 3.12; Ruff and compileall pass; synthetic evaluation is 372/372 exact fields; local OCR is 124/124 with 2/2 negative cases. The current workspace does not contain the external Fresno source document, so that development-document evaluation was not run in this revalidation; a bounded retrieval attempt received HTTP 403 and no source file was retained. Frontend static source checks pass and the production dependency audit reports zero vulnerabilities, but online and bounded offline `frontend/npm ci` attempts stalled under Node 24/npm 11 and left no `tsc`, Vitest or Next executables, so frontend typecheck, tests, production build and live browser verification remain unqualified.
 
 ## Verification table
 
@@ -13,13 +13,13 @@ Current revalidation: 165 tests pass with 1 OCR skip under Python 3.12; Ruff and
 | Combined coverage | `pytest -q --cov=src/changeorder --cov=backend/api --cov-report=term-missing` | Pass: 154 tests, 93% combined statement coverage | `tmp/final-coverage.json` (local generated evidence). |
 | Python lint | `python -m ruff check src backend tests scripts streamlit_app.py` | Pass | Ruff reported `All checks passed!`. |
 | API health/capabilities/extract/batch/security | `pytest backend/tests -q` | Pass: 5 API tests | FastAPI TestClient assertions cover canonical output, batch isolation, MIME mismatch, filename handling and unsupported extension. |
-| Frontend typecheck | `cd frontend; npm run typecheck` | Not run in current revalidation | Clean `npm ci` stalled under Node 24/npm 11 and no `tsc` executable was available. |
+| Frontend typecheck | `cd frontend; npm run typecheck` | Not run in current revalidation | Online and bounded offline `npm ci` stalled under Node 24/npm 11; no `tsc` executable was available. |
 | Frontend lint | `cd frontend; npm run lint` | Not run in current revalidation | Clean frontend dependencies were unavailable; no ESLint executable was available. |
 | Frontend component/helper tests | `cd frontend; npm test` | Not run in current revalidation | Clean frontend dependencies were unavailable; no Vitest executable was available. |
 | Frontend production build | `cd frontend; npm run build` | Not run in current revalidation | Clean frontend dependencies were unavailable; no Next executable was available. |
 | Genuine local OCR | `python scripts/evaluate_ocr.py` | Pass: 124/124 field comparisons; 2/2 negative cases | `examples/ocr/evaluation.json`; four related fixtures, not independent forms. |
 | Synthetic evaluation | `python scripts/evaluate_examples.py` | Pass: 372/372 field comparisons | `examples/evaluation.json`; development fixtures, not real-world accuracy. |
-| External document evaluation | `python scripts/evaluate_real_documents.py --documents-dir tmp/real-research` | Not run: local Fresno source absent | `benchmarks/results/real-development.json`; prior 9/9 development result is historical, not revalidated in this workspace. |
+| External document evaluation | `python scripts/evaluate_real_documents.py --documents-dir tmp/real-research` | Not run: local Fresno source absent | `benchmarks/results/real-development.json`; the current source retrieval returned HTTP 403, and the prior 9/9 development result is historical, not revalidated in this workspace. |
 | Browser end-to-end | `python scripts/verify_frontend_browser.py` with both servers running | Not run in current revalidation | The prior Edge result is retained as historical evidence; current frontend dependencies and servers were unavailable after the npm install stall. |
 | High-severity Python security scan | `bandit -r backend src -lll` | Pass: 0 high-severity findings | `tmp/bandit-high.json`; low informational findings are documented in `docs/COMPLIANCE.md`. |
 | Production JavaScript audit | `npm audit --omit=dev --json` | Pass: 0 production vulnerabilities | `tmp/npm-audit-production.json`. |
