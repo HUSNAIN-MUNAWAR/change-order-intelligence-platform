@@ -13,14 +13,14 @@ Current revalidation: 165 tests pass with 1 OCR skip under Python 3.12; Ruff and
 | Combined coverage | `pytest -q --cov=src/changeorder --cov=backend/api --cov-report=term-missing` | Pass: 154 tests, 93% combined statement coverage | `tmp/final-coverage.json` (local generated evidence). |
 | Python lint | `python -m ruff check src backend tests scripts streamlit_app.py` | Pass | Ruff reported `All checks passed!`. |
 | API health/capabilities/extract/batch/security | `pytest backend/tests -q` | Pass: 5 API tests | FastAPI TestClient assertions cover canonical output, batch isolation, MIME mismatch, filename handling and unsupported extension. |
-| Frontend typecheck | `cd frontend; npm run typecheck` | Pass | TypeScript completed with no errors. |
-| Frontend lint | `cd frontend; npm run lint` | Pass | ESLint completed with no errors. |
-| Frontend component/helper tests | `cd frontend; npm test` | Pass: 2 Vitest tests | `frontend/src/lib/format.test.ts`. |
-| Frontend production build | `cd frontend; npm run build` | Pass | Next.js 16.4.5 generated the `/` App Router route. |
+| Frontend typecheck | `cd frontend; npm run typecheck` | Not run in current revalidation | Clean `npm ci` stalled under Node 24/npm 11 and no `tsc` executable was available. |
+| Frontend lint | `cd frontend; npm run lint` | Not run in current revalidation | Clean frontend dependencies were unavailable; no ESLint executable was available. |
+| Frontend component/helper tests | `cd frontend; npm test` | Not run in current revalidation | Clean frontend dependencies were unavailable; no Vitest executable was available. |
+| Frontend production build | `cd frontend; npm run build` | Not run in current revalidation | Clean frontend dependencies were unavailable; no Next executable was available. |
 | Genuine local OCR | `python scripts/evaluate_ocr.py` | Pass: 124/124 field comparisons; 2/2 negative cases | `examples/ocr/evaluation.json`; four related fixtures, not independent forms. |
 | Synthetic evaluation | `python scripts/evaluate_examples.py` | Pass: 372/372 field comparisons | `examples/evaluation.json`; development fixtures, not real-world accuracy. |
 | External document evaluation | `python scripts/evaluate_real_documents.py --documents-dir tmp/real-research` | Not run: local Fresno source absent | `benchmarks/results/real-development.json`; prior 9/9 development result is historical, not revalidated in this workspace. |
-| Browser end-to-end | `python scripts/verify_frontend_browser.py` with both servers running | Pass | Real Edge run verified fixture extraction, result rendering, JSON download/schema, mobile no-overflow and no external requests. Screenshot: `docs/images/nextjs-demo.png`. |
+| Browser end-to-end | `python scripts/verify_frontend_browser.py` with both servers running | Not run in current revalidation | The prior Edge result is retained as historical evidence; current frontend dependencies and servers were unavailable after the npm install stall. |
 | High-severity Python security scan | `bandit -r backend src -lll` | Pass: 0 high-severity findings | `tmp/bandit-high.json`; low informational findings are documented in `docs/COMPLIANCE.md`. |
 | Production JavaScript audit | `npm audit --omit=dev --json` | Pass: 0 production vulnerabilities | `tmp/npm-audit-production.json`. |
 | Full JavaScript audit | `npm audit --json` | Review required: 11 development-tree findings (9 moderate, 2 critical) | `tmp/npm-audit-full.json`; upgrade requires review of the Next/ESLint major change. |

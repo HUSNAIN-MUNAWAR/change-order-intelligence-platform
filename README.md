@@ -475,7 +475,7 @@ Latest measured runs in this workspace:
 
 - Synthetic: 372/372 annotated field comparisons; 1.0 field exact match, with the script’s documented synthetic limitations.
 - Related local OCR experiment: 124/124 comparisons across four fixtures and two negative cases; not independent real-world forms.
-- External development document: 9/9 manually annotated fields matched; one native digitally generated document, partial status, not held-out and not a production accuracy estimate.
+- External development document (historical only): 9/9 manually annotated fields matched; one native digitally generated document, partial status, not held-out and not a production accuracy estimate. The source is absent from the current workspace and this result was not re-run.
 
 ## 19. Testing
 
