@@ -96,7 +96,7 @@ def prepare_image(image):
 
 def recognize_image(image, *, timeout: int = 25) -> tuple[str, float | None]:
     try:
-        import pytesseract
+        import pytesseract  # type: ignore[import-untyped]
     except ImportError as exc:
         raise OCRError(
             "OCR_UNAVAILABLE", "Install the ocr extra and the local Tesseract executable"
@@ -113,7 +113,7 @@ def recognize_image(image, *, timeout: int = 25) -> tuple[str, float | None]:
     except (RuntimeError, pytesseract.TesseractError, OSError) as exc:
         raise OCRError("OCR_FAILED", "Local OCR failed or exceeded its time limit") from exc
     text_lines: dict[tuple, list[int]] = {}
-    qualities = []
+    qualities: list[float] = []
     for index, word in enumerate(data["text"]):
         if not word.strip():
             continue
@@ -124,7 +124,7 @@ def recognize_image(image, *, timeout: int = 25) -> tuple[str, float | None]:
             qualities.append(min(1.0, quality / 100))
     result = []
     for indexes in text_lines.values():
-        fragments = []
+        fragments: list[str] = []
         previous = None
         for index in indexes:
             word = data["text"][index]

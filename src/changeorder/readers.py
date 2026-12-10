@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .normalization import clean_text
 from .ocr import OCRError, recognize_image
-from .schemas import Issue, PageText, Source
+from .schemas import Issue, PageText, Source, TextOrigin
 
 SUPPORTED_SUFFIXES = {".txt", ".pdf", ".png", ".jpg", ".jpeg"}
 
@@ -109,12 +109,14 @@ def _canonical_line(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.casefold())
 
 
-def _merge_native_ocr(native: str, ocr_text: str):
+def _merge_native_ocr(
+    native: str, ocr_text: str
+) -> tuple[str, list[tuple[int, int, TextOrigin]], TextOrigin]:
     """Append OCR-only lines while retaining native text and exact span origins."""
     if not native.strip():
         return ocr_text, [(0, len(ocr_text), "ocr")], "ocr"
     native_lines = [_canonical_line(line) for line in native.splitlines() if line.strip()]
-    extra_lines = []
+    extra_lines: list[str] = []
     for line in ocr_text.splitlines():
         if not line.strip():
             continue
@@ -127,11 +129,12 @@ def _merge_native_ocr(native: str, ocr_text: str):
         ):
             continue
         extra_lines.append(line.rstrip())
+    page_origin: TextOrigin = "ocr" if sum(c.isalnum() for c in native) < 150 else "native"
     if not extra_lines:
         return (
             native,
             [(0, len(native), "native")],
-            "ocr" if sum(c.isalnum() for c in native) < 150 else "native",
+            page_origin,
         )
     separator = "" if not native or native.endswith(("\n", "\r")) else "\n"
     prefix = native + separator
@@ -291,7 +294,8 @@ def read_file(path: Path, options: ReaderOptions | None = None) -> tuple[Source,
             key: str(value) for key, value in (document.metadata or {}).items() if value
         }
         char_count = 0
-        for number, page in enumerate(document, 1):
+        for number in range(1, len(document) + 1):
+            page = document[number - 1]
             try:
                 native = page.get_text("text", sort=True)
             except (RuntimeError, ValueError):
@@ -303,8 +307,12 @@ def read_file(path: Path, options: ReaderOptions | None = None) -> tuple[Source,
                         message=f"Native text extraction failed on page {number}",
                     )
                 )
-            raw, origin, quality = native, "native", None
-            origin_ranges = [(0, len(native), "native")] if native else []
+            raw = native
+            origin: TextOrigin = "native"
+            quality = None
+            origin_ranges: list[tuple[int, int, TextOrigin]] = (
+                [(0, len(native), "native")] if native else []
+            )
             sparse = _needs_ocr(page, native)
             if sparse or options.ocr == "force":
                 if options.ocr == "off":

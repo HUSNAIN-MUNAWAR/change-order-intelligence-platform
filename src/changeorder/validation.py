@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from decimal import Decimal
+from typing import Any
 
 from pydantic import TypeAdapter, ValidationError
 
@@ -29,7 +30,7 @@ def reconcile(candidates: list[Candidate], issues: list[Issue]) -> ChangeOrder:
             )
             continue
         valid = []
-        adapter = TypeAdapter(ChangeOrder.model_fields[name].annotation)
+        adapter: TypeAdapter[Any] = TypeAdapter(ChangeOrder.model_fields[name].annotation)
         for candidate in options:
             try:
                 adapter.validate_python(
@@ -57,7 +58,7 @@ def reconcile(candidates: list[Candidate], issues: list[Issue]) -> ChangeOrder:
         valid.sort(key=lambda candidate: candidate.strength, reverse=True)
         chosen = valid[0]
         agreeing = [candidate for candidate in valid if candidate.value == chosen.value]
-        alternatives = []
+        alternatives: list[dict[str, object]] = []
         for other in valid:
             if other.value != chosen.value and not any(
                 other.value == alt["value"] for alt in alternatives
@@ -165,7 +166,7 @@ def reconcile(candidates: list[Candidate], issues: list[Issue]) -> ChangeOrder:
 
 
 def check_consistency(data: ChangeOrder) -> tuple[list[Issue], str]:
-    issues = []
+    issues: list[Issue] = []
     checks = 0
 
     def warn(code: str, message: str, fields: list[str]):
@@ -208,27 +209,38 @@ def check_consistency(data: ChangeOrder) -> tuple[list[Issue], str]:
     else:
         if total.value is not None and data.line_items.value:
             checks += 1
-            item_sum = sum((item.amount.value for item in data.line_items.value), Decimal(0))
+            item_sum = Decimal(0)
+            for item in data.line_items.value:
+                if item.amount.value is not None:
+                    item_sum += item.amount.value
             if abs(total.value - item_sum) > Decimal("0.01"):
                 warn(
                     "LINE_TOTAL_MISMATCH",
                     "Stated change total differs from extracted cost rows; taxes, markup or omitted rows may explain it",
                     ["total_change_amount", "line_items"],
                 )
-        if all(item.value is not None for item in (total, previous, revised)):
+        previous_value, total_value, revised_value = (
+            previous.value,
+            total.value,
+            revised.value,
+        )
+        if previous_value is not None and total_value is not None and revised_value is not None:
             checks += 1
-            if abs(previous.value + total.value - revised.value) > Decimal("0.01"):
+            if abs(previous_value + total_value - revised_value) > Decimal("0.01"):
                 warn(
                     "CONTRACT_TOTAL_MISMATCH",
                     "Previous contract plus this change differs from revised contract; cumulative changes may explain it",
                     ["total_change_amount", "previous_contract_amount", "revised_contract_amount"],
                 )
     for item in data.line_items.value or []:
-        if item.quantity.value is not None and item.unit_price.value is not None:
+        quantity, unit_price, amount = (
+            item.quantity.value,
+            item.unit_price.value,
+            item.amount.value,
+        )
+        if quantity is not None and unit_price is not None and amount is not None:
             checks += 1
-            if abs(item.quantity.value * item.unit_price.value - item.amount.value) > Decimal(
-                "0.01"
-            ):
+            if abs(quantity * unit_price - amount) > Decimal("0.01"):
                 warn(
                     "LINE_EXTENSION_MISMATCH",
                     "Quantity times unit price differs from stated row amount",

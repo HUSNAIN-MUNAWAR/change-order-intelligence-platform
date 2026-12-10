@@ -60,7 +60,7 @@
       "accuracy": 1.0
     }
   },
-  "mean_processing_ms": 326.41524999999996,
+  "mean_processing_ms": 66.3325,
   "limitations": "Small synthetic development benchmark with correlated fields. Exact match includes absent fields. Line item collection scored as one top-level field. Conflicts score the documented representative plus mandatory review issues, not an adjudicated true value. Confidence buckets are descriptive, not calibration evidence. OCR/live LLM accuracy is not measured here.",
   "cases": [
     {
@@ -71,7 +71,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 141.748,
+      "processing_ms": 107.091,
       "issues": []
     },
     {
@@ -82,7 +82,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 9.303,
+      "processing_ms": 27.662,
       "issues": []
     },
     {
@@ -93,7 +93,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 604.309,
+      "processing_ms": 379.217,
       "issues": []
     },
     {
@@ -104,7 +104,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 3073.424,
+      "processing_ms": 65.836,
       "issues": []
     },
     {
@@ -115,7 +115,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 12.21,
+      "processing_ms": 18.376,
       "issues": [
         "MISSING_CORE_FIELD"
       ]
@@ -128,7 +128,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 7.101,
+      "processing_ms": 19.298,
       "issues": [
         "CONFLICTING_VALUES"
       ]
@@ -141,7 +141,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 9.978,
+      "processing_ms": 26.223,
       "issues": [
         "AMBIGUOUS_CURRENCY"
       ]
@@ -154,7 +154,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 13.334,
+      "processing_ms": 23.87,
       "issues": []
     },
     {
@@ -165,7 +165,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 11.067,
+      "processing_ms": 18.192,
       "issues": []
     },
     {
@@ -176,7 +176,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 11.425,
+      "processing_ms": 64.508,
       "issues": [
         "NORMALIZATION_REVIEW",
         "NORMALIZATION_REVIEW",
@@ -194,7 +194,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 12.096,
+      "processing_ms": 22.086,
       "issues": [
         "AMBIGUOUS_DATE",
         "CONFLICTING_VALUES"
@@ -208,7 +208,7 @@
       "status_correct": true,
       "missing_required_issues": [],
       "mismatches": [],
-      "processing_ms": 10.988,
+      "processing_ms": 23.631,
       "issues": [
         "NOT_CHANGE_ORDER"
       ]

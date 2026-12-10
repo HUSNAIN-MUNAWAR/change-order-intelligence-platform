@@ -42,7 +42,7 @@ def extract(
     source = Source(
         identifier=Path(path).name if path is not None else source_id, media_type="unknown"
     )
-    issues = []
+    issues: list[Issue] = []
     data = ChangeOrder()
     consistency = "not_checked"
     llm_used = False
@@ -50,6 +50,7 @@ def extract(
         if path is not None:
             source, issues = read_file(Path(path), options.reader)
         else:
+            assert text is not None
             source = read_text(text, source_id, options.reader)
         if not any(issue.severity == "fatal_error" for issue in issues):
             candidates, extraction_issues = extract_candidates(source, options.date_order)

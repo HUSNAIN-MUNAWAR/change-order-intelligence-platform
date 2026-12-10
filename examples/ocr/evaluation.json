@@ -15,7 +15,7 @@
   "field_matches": 124,
   "field_exact_match": 1.0,
   "negative_cases_passed": 2,
-  "mean_processing_ms": 1451.85525,
+  "mean_processing_ms": 1741.58925,
   "cases": [
     {
       "file": "13_scanned.pdf",
@@ -36,7 +36,7 @@
       "total_change_amount": 6400.00,
       "total_field_confidence": 0.741,
       "native_total_field_confidence": 0.93,
-      "processing_ms": 2337.463,
+      "processing_ms": 3425.928,
       "sha256": "46ffebe45c8a3f538fb07fec46de71f383eb4a56325d052d2c42ad30003db6d5"
     },
     {
@@ -59,7 +59,7 @@
       "total_change_amount": 6400.00,
       "total_field_confidence": 0.93,
       "native_total_field_confidence": 0.93,
-      "processing_ms": 1170.678,
+      "processing_ms": 1352.238,
       "sha256": "648f6b182b184c39a17a2428e84cab2bb194d4a32018d0567407e494105c71ec"
     },
     {
@@ -81,7 +81,7 @@
       "total_change_amount": 6400.00,
       "total_field_confidence": 0.74,
       "native_total_field_confidence": 0.93,
-      "processing_ms": 1354.583,
+      "processing_ms": 1161.897,
       "sha256": "68774d19eee953513044af94605fa47639201882536c7d6336a9c97326d8b2b8"
     },
     {
@@ -103,7 +103,7 @@
       "total_change_amount": 6400.00,
       "total_field_confidence": 0.74,
       "native_total_field_confidence": 0.93,
-      "processing_ms": 944.697,
+      "processing_ms": 1026.294,
       "sha256": "e30b402865a3223ccf930a02c0e9418738b2d6ea8f62097e1eaa9eeadf76ee6b"
     }
   ],

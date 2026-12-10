@@ -159,6 +159,14 @@ def show_result(document: DocumentInput, result: ExtractionResult, show_raw: boo
             "Extraction complete. Structured values and source evidence are ready to review."
         )
     metrics = st.columns(6)
+    metric_values: tuple[int | str, ...] = (
+        counts["extracted"],
+        counts["missing"],
+        counts["review"],
+        counts["conflicts"],
+        counts["ocr_pages"],
+        f"{result.processing_ms / 1000:.2f} s",
+    )
     for column, label, value in zip(
         metrics,
         (
@@ -169,14 +177,7 @@ def show_result(document: DocumentInput, result: ExtractionResult, show_raw: boo
             "OCR pages",
             "Processing time",
         ),
-        (
-            counts["extracted"],
-            counts["missing"],
-            counts["review"],
-            counts["conflicts"],
-            counts["ocr_pages"],
-            f"{result.processing_ms / 1000:.2f} s",
-        ),
+        metric_values,
         strict=True,
     ):
         column.metric(label, value)
@@ -213,7 +214,7 @@ def show_result(document: DocumentInput, result: ExtractionResult, show_raw: boo
             data=payload,
             file_name=f"{document.safe_name}.json",
             mime="application/json",
-            on_click="ignore",
+            on_click="ignore",  # type: ignore[arg-type]
             type="primary",
         )
         st.caption(

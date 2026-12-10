@@ -5,7 +5,7 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
-import simplejson
+import simplejson  # type: ignore[import-untyped]
 from pydantic import BaseModel
 
 

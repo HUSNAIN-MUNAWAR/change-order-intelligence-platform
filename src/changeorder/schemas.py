@@ -10,6 +10,7 @@ Money = Annotated[Decimal, Field(allow_inf_nan=False, max_digits=18, decimal_pla
 Number = Annotated[Decimal, Field(allow_inf_nan=False, max_digits=18, decimal_places=4)]
 T = TypeVar("T")
 Method = Literal["label", "title", "table", "llm", "missing"]
+TextOrigin = Literal["native", "ocr", "text"]
 
 
 class Model(BaseModel):
@@ -24,7 +25,7 @@ class Evidence(Model):
     char_start: int = Field(ge=0)
     char_end: int = Field(ge=0)
     text: str
-    text_origin: Literal["native", "ocr", "text"]
+    text_origin: TextOrigin
 
     @model_validator(mode="after")
     def ordered_span(self):
@@ -131,13 +132,11 @@ class PageText(Model):
     raw_text: str
     cleaned_text: str
     native_text: str | None = None
-    text_origin: Literal["native", "ocr", "text"]
+    text_origin: TextOrigin
     ocr_quality: float | None = Field(default=None, ge=0, le=1)
     # Internal-only ranges let evidence identify mixed native/OCR spans without
     # changing the serialized/public PageText contract.
-    _origin_ranges: list[tuple[int, int, Literal["native", "ocr", "text"]]] = PrivateAttr(
-        default_factory=list
-    )
+    _origin_ranges: list[tuple[int, int, TextOrigin]] = PrivateAttr(default_factory=list)
 
 
 class Source(Model):

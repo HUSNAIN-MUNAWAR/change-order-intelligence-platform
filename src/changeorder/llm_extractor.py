@@ -15,7 +15,7 @@ from .normalization import DATE_FIELDS, MONEY_FIELDS, DateOrder, ParseError, cle
 from .provenance import locate_quote
 from .schemas import Issue, Model, PageText, Source
 
-FieldName = Enum("FieldName", {name: name for name in LABELS})
+FieldName = Enum("FieldName", {name: name for name in LABELS})  # type: ignore[misc]
 
 
 class LLMItem(Model):
@@ -171,6 +171,15 @@ class StructuredLLMExtractor:
                 continue
             name = item.field.value
             ev = locate_quote(source, item.page, item.quote or "")
+            if ev is None:
+                issues.append(
+                    Issue(
+                        code="LLM_UNSUPPORTED_VALUE",
+                        message="LLM value lacks unique verbatim evidence, valid parsing or required field context; rejected",
+                        field=name,
+                    )
+                )
+                continue
             normalized_raw = clean_line(item.raw_value)
             raw_pattern = (
                 (r"(?<!\w)" if normalized_raw[:1].isalnum() else "")

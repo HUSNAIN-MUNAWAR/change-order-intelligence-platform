@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 
 from .normalization import clean_line
-from .schemas import Evidence, PageText, Source
+from .schemas import Evidence, PageText, Source, TextOrigin
 
 
 @dataclass(frozen=True)
@@ -24,9 +24,9 @@ def lines(page: PageText) -> list[Line]:
     return result
 
 
-def text_origin_for_span(page: PageText, start: int, end: int) -> str:
+def text_origin_for_span(page: PageText, start: int, end: int) -> TextOrigin:
     """Return the origin for an evidence span, including mixed pages."""
-    origins = {
+    origins: set[TextOrigin] = {
         origin for left, right, origin in page._origin_ranges if start < right and end > left
     }
     if len(origins) == 1:

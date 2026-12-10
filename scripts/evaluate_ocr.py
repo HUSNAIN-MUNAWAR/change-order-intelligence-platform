@@ -3,7 +3,7 @@
 import platform
 from pathlib import Path
 
-import simplejson
+import simplejson  # type: ignore[import-untyped]
 from evaluate_examples import plain
 
 from changeorder.jsonio import dumps, write_json
@@ -38,9 +38,11 @@ def main() -> int:
     native = extract(ROOT / "examples/documents/03_digital.pdf")
     target_text = " ".join(native.source.pages[0].raw_text.split())
     cases = []
+    processing_times: list[float] = []
     correct = 0
     for filename in ("13_scanned.pdf", "14_mixed.pdf", "15_noisy.png", "17_clear.jpg"):
         result = extract(OCR / filename)
+        processing_times.append(result.processing_ms)
         write_json(OCR / f"{filename}.result.json", result)
         actual = simplejson.loads(dumps(result), use_decimal=True)["data"]
         differences = []
@@ -86,7 +88,7 @@ def main() -> int:
                 "sha256": result.source.sha256,
             }
         )
-    negatives = []
+    negatives: list[dict[str, object]] = []
     for filename in ("16_blank.pdf", "16_blank.png"):
         result = extract(OCR / filename)
         write_json(OCR / f"{filename}.result.json", result)
@@ -110,8 +112,8 @@ def main() -> int:
         "field_comparisons": comparisons,
         "field_matches": correct,
         "field_exact_match": correct / comparisons,
-        "negative_cases_passed": sum(case["expected_failure"] for case in negatives),
-        "mean_processing_ms": sum(case["processing_ms"] for case in cases) / len(cases),
+        "negative_cases_passed": sum(1 for case in negatives if case["expected_failure"] is True),
+        "mean_processing_ms": sum(processing_times) / len(processing_times),
         "cases": cases,
         "negative_cases": negatives,
         "limitations": "Four related, clearly synthetic representations of one source document, not four independent construction forms. Word/character error rates compare whitespace-normalized OCR with native PDF text. These results measure this small experiment, not production accuracy or confidence calibration. Real engine availability and timeout/missing-engine behavior are separately exercised in pytest.",
@@ -134,7 +136,9 @@ def main() -> int:
             }
         )
     )
-    return int(correct != comparisons or not all(case["expected_failure"] for case in negatives))
+    return int(
+        correct != comparisons or not all(case["expected_failure"] is True for case in negatives)
+    )
 
 
 if __name__ == "__main__":

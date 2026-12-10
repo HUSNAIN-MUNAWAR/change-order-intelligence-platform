@@ -7,7 +7,7 @@ from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
 
-import simplejson
+import simplejson  # type: ignore[import-untyped]
 
 from changeorder.jsonio import dumps, write_json
 from changeorder.normalization import MONEY_FIELDS
@@ -32,8 +32,10 @@ def plain(value):
 def evaluate() -> dict:
     labels_path = ROOT / "examples" / "expected" / "labels.json"
     labels = simplejson.loads(labels_path.read_text(encoding="utf-8"), use_decimal=True)["cases"]
-    counts = Counter()
-    buckets = {name: Counter() for name in ["0.00-0.49", "0.50-0.69", "0.70-0.89", "0.90-1.00"]}
+    counts: Counter[str] = Counter()
+    buckets: dict[str, Counter[str]] = {
+        name: Counter() for name in ["0.00-0.49", "0.50-0.69", "0.70-0.89", "0.90-1.00"]
+    }
     cases = []
     for filename, expected in labels.items():
         path = ROOT / "examples" / "documents" / filename

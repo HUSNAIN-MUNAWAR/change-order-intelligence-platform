@@ -272,9 +272,10 @@ def extract_candidates(
                     ev = evidence(source, page, line)
                     try:
                         stated = parse_money(subtotal[1])
-                        calculated = sum(
-                            (item.amount.value for item in items[table_item_start:]), Decimal(0)
-                        )
+                        calculated = Decimal(0)
+                        for item in items[table_item_start:]:
+                            if item.amount.value is not None:
+                                calculated += item.amount.value
                         if abs(stated - calculated) > Decimal("0.01"):
                             issues.append(
                                 Issue(
