@@ -4,20 +4,20 @@
   "ground_truth_is_model_independent": true,
   "documents": 1,
   "counts": {
-    "annotated_fields": 9,
-    "correct": 9,
-    "predicted_non_null": 9,
-    "expected_non_null": 9,
+    "annotated_fields": 0,
+    "correct": 0,
+    "predicted_non_null": 0,
+    "expected_non_null": 0,
     "false_positives": 0,
-    "unsupported_checked": 8,
+    "unsupported_checked": 0,
     "unsupported_false_positives": 0
   },
   "metrics": {
-    "annotated_field_exact_match": 1.0,
-    "field_precision": 1.0,
-    "field_recall": 1.0,
-    "field_f1": 1.0,
-    "unsupported_field_false_positive_rate": 0.0
+    "annotated_field_exact_match": 0,
+    "field_precision": 0,
+    "field_recall": 0,
+    "field_f1": 0,
+    "unsupported_field_false_positive_rate": 0
   },
   "split_counts": {
     "development": 1
@@ -27,18 +27,8 @@
     {
       "file": "fresno-change-order.pdf",
       "split": "development",
-      "status": "partial",
-      "source_mode": [
-        "native"
-      ],
-      "processing_ms": 222.148,
-      "annotated_fields": 9,
-      "mismatches": [],
-      "issues": [
-        "CONFLICTING_VALUES",
-        "CONTRACT_TOTAL_MISMATCH"
-      ],
-      "sha256": "233c8f0a33f115548d95b8576323c3c31da6fe267ae74d5e42fedb95c01e06fa"
+      "status": "not_run",
+      "error": "Local source file is absent; download it according to sources.csv."
     }
   ]
 }

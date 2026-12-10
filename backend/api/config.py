@@ -41,7 +41,9 @@ class Settings:
         if self.environment not in {"production", "prod"}:
             return
         if not self.api_key.strip() or len(self.api_key.strip()) < 32:
-            raise RuntimeError("CHANGEORDER_API_KEY must be a unique value of at least 32 characters in production")
+            raise RuntimeError(
+                "CHANGEORDER_API_KEY must be a unique value of at least 32 characters in production"
+            )
         if not self.cors_origins or "*" in self.cors_origins:
             raise RuntimeError("CHANGEORDER_CORS_ORIGINS must list explicit origins in production")
 

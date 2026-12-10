@@ -479,7 +479,7 @@ Latest measured runs in this workspace:
 
 ## 19. Testing
 
-Current Windows revalidation on 2026-11-23: `py -3.12 -m pytest -q` passed 159 tests with 1 OCR skip; Ruff, compileall, the 12-document synthetic evaluation (372/372 exact fields), local OCR evaluation (124/124 fields plus 2 negative cases), schema regeneration, provenance audit, and clean 155-file ZIP packaging all passed. Frontend static source checks pass, but `frontend/npm ci` stalled under Node 24/npm 11, so frontend typecheck, Vitest, production build and live browser verification were not re-run in this environment. The earlier browser report remains historical evidence and is labeled as such in the verification docs.
+Current Windows revalidation on 2026-12-10: `py -3.12 -m pytest -q` passed 165 tests with 1 OCR skip; Ruff, compileall, the 12-document synthetic evaluation (372/372 exact fields), and local OCR evaluation (124/124 fields plus 2 negative cases) passed. The current workspace lacks the external Fresno source, so its prior 9/9 development result was not re-run. Frontend production dependencies are absent; the lockfile production audit reports zero vulnerabilities, but `frontend/npm ci` stalled under Node 24/npm 11, so frontend typecheck, Vitest, production build and live browser verification remain unqualified.
 
 ```powershell
 # Python engine + API

@@ -1,15 +1,15 @@
 # Final Verification
 
-Verification date: 2026-11-23 (Asia/Karachi)
+Verification date: 2026-12-10 (Asia/Karachi)
 
-Current revalidation: 159 tests pass with 1 OCR skip under Python 3.12; Ruff and compileall pass; synthetic evaluation is 372/372 exact fields; local OCR is 124/124 with 2/2 negative cases; the Pydantic schema was regenerated; provenance/schema/package audit passes over 155 clean archive members. Frontend static source checks pass. `frontend/npm ci` stalled under Node 24/npm 11 and left no `tsc`, Vitest or Next executables, so frontend typecheck, tests, production build and live browser verification were not re-run. The table below retains the previous full-stack/browser record as historical evidence and should not be read as a current frontend run.
+Current revalidation: 165 tests pass with 1 OCR skip under Python 3.12; Ruff and compileall pass; synthetic evaluation is 372/372 exact fields; local OCR is 124/124 with 2/2 negative cases. The current workspace does not contain the external Fresno source document, so that development-document evaluation was not run in this revalidation. Frontend static source checks pass and the production dependency audit reports zero vulnerabilities, but `frontend/npm ci` stalled under Node 24/npm 11 and left no `tsc`, Vitest or Next executables, so frontend typecheck, tests, production build and live browser verification remain unqualified.
 
 ## Verification table
 
 | Check | Command | Result | Evidence |
 |---|---|---|---|
 | Original baseline before edits | `\.venv\Scripts\python.exe -m pytest -q` | Pass: 148 tests in 10.58s | Recorded in `docs/BASELINE_AUDIT.md`. |
-| Final Python/API suite | `\.venv\Scripts\python.exe -m pytest -q` | Pass: 154 tests; 1 deprecation warning from installed Starlette/httpx integration | Terminal result; `backend/tests/test_api.py` and `tests/test_public_form_layouts.py` are additional coverage. |
+| Final Python/API suite | `py -3.12 -m pytest -q` | Pass: 165 tests; 1 OCR skip | Current terminal result; `backend/tests` and full application tests are included. |
 | Combined coverage | `pytest -q --cov=src/changeorder --cov=backend/api --cov-report=term-missing` | Pass: 154 tests, 93% combined statement coverage | `tmp/final-coverage.json` (local generated evidence). |
 | Python lint | `python -m ruff check src backend tests scripts streamlit_app.py` | Pass | Ruff reported `All checks passed!`. |
 | API health/capabilities/extract/batch/security | `pytest backend/tests -q` | Pass: 5 API tests | FastAPI TestClient assertions cover canonical output, batch isolation, MIME mismatch, filename handling and unsupported extension. |
@@ -19,7 +19,7 @@ Current revalidation: 159 tests pass with 1 OCR skip under Python 3.12; Ruff and
 | Frontend production build | `cd frontend; npm run build` | Pass | Next.js 16.4.5 generated the `/` App Router route. |
 | Genuine local OCR | `python scripts/evaluate_ocr.py` | Pass: 124/124 field comparisons; 2/2 negative cases | `examples/ocr/evaluation.json`; four related fixtures, not independent forms. |
 | Synthetic evaluation | `python scripts/evaluate_examples.py` | Pass: 372/372 field comparisons | `examples/evaluation.json`; development fixtures, not real-world accuracy. |
-| External document evaluation | `python scripts/evaluate_real_documents.py --documents-dir tmp/real-research` | Pass: 1 development document, 9/9 annotated fields | `benchmarks/results/real-development.json`; native Fresno public record, not held out. |
+| External document evaluation | `python scripts/evaluate_real_documents.py --documents-dir tmp/real-research` | Not run: local Fresno source absent | `benchmarks/results/real-development.json`; prior 9/9 development result is historical, not revalidated in this workspace. |
 | Browser end-to-end | `python scripts/verify_frontend_browser.py` with both servers running | Pass | Real Edge run verified fixture extraction, result rendering, JSON download/schema, mobile no-overflow and no external requests. Screenshot: `docs/images/nextjs-demo.png`. |
 | High-severity Python security scan | `bandit -r backend src -lll` | Pass: 0 high-severity findings | `tmp/bandit-high.json`; low informational findings are documented in `docs/COMPLIANCE.md`. |
 | Production JavaScript audit | `npm audit --omit=dev --json` | Pass: 0 production vulnerabilities | `tmp/npm-audit-production.json`. |
@@ -31,11 +31,11 @@ Current revalidation: 159 tests pass with 1 OCR skip under Python 3.12; Ruff and
 ## Counts and interpretation
 
 - Original tests: 148.
-- Additional tests: 6 (5 FastAPI tests and 1 public-form regression test).
-- Final Python/API tests: 154 passed.
+- Additional tests: 17 (current backend/API and public-form coverage).
+- Final Python/API tests: 165 passed, 1 OCR test skipped.
 - Coverage: 93% combined engine/API statement coverage from the recorded command; this is not a claim of 93% frontend coverage.
 - Synthetic and OCR results are regression evidence only. They are not independent real-world accuracy claims.
-- The Fresno result is development data because it informed the generalized layout fix; no held-out external accuracy result is claimed.
+- The prior Fresno result is development data because it informed the generalized layout fix; its source is absent in the current workspace and no current or held-out external accuracy result is claimed.
 
 ## Known unresolved issues
 
